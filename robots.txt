@@ -1,0 +1,6 @@
+# Foot Massage Urgench — robots.txt
+# TODO: replace footmassage.uz with the real domain before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://footmassage.uz/sitemap.xml

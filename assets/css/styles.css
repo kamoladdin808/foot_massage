@@ -204,7 +204,6 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
    SERVICES
    ============================================================ */
 .services{ background:var(--cream-soft); }
-.svc-top{ display:grid; grid-template-columns:2fr 1fr; gap:22px; align-items:start; margin-bottom:22px; }
 .svc-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
 
 .card{
@@ -214,7 +213,7 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 .card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
 
 /* featured facial card */
-.featured{ display:grid; grid-template-columns:0.82fr 1fr; overflow:hidden; }
+.featured{ display:grid; grid-template-columns:0.82fr 1fr; overflow:hidden; margin-bottom:22px; }
 .featured__media{ position:relative; min-height:340px; }
 .featured__media .img-slot{ position:absolute; inset:0; width:100%; height:100%; }
 .featured__tags{ position:absolute; top:16px; left:16px; display:flex; gap:8px; flex-wrap:wrap; z-index:2; }
@@ -249,16 +248,6 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 .svc p{ color:var(--muted); font-size:13.5px; margin:10px 0 auto; }
 .svc .price{ font-size:21px; margin-top:18px; }
 .svc .price span{ display:inline; font-size:13px; margin:0; }
-
-/* stats / add-on strip */
-.chips{
-  margin-top:22px; background:#efeae1; border-radius:14px;
-  display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden;
-}
-.chip{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 22px; }
-.chip + .chip{ border-left:1px solid #e2dccf; }
-.chip b{ font-size:13.5px; font-weight:600; color:var(--ink-2); }
-.chip i{ font-style:normal; font-weight:800; color:var(--terra); font-size:14px; text-align:right; }
 
 /* ============================================================
    GALLERY (interior slider)
@@ -330,6 +319,25 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 .feat span{ font-size:13px; color:var(--muted); }
 
 /* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews__sub{ color:var(--muted); margin:14px 0 0; }
+.rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.rev-card{
+  background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius);
+  padding:28px 26px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:14px;
+}
+.rev-stars{ color:var(--gold); font-size:16px; letter-spacing:3px; line-height:1; }
+.rev-quote{ color:var(--ink-2); font-size:15px; line-height:1.65; margin:0; flex:1; }
+.rev-author{ display:flex; align-items:center; gap:12px; }
+.rev-avatar{
+  width:42px; height:42px; border-radius:50%; flex:none; display:grid; place-items:center;
+  background:#e7f0e6; color:var(--green); font-weight:700; font-family:var(--serif); font-size:18px;
+}
+.rev-author b{ display:block; font-size:14px; }
+.rev-src{ font-size:12px; color:var(--muted); }
+
+/* ============================================================
    FIND US (map)
    ============================================================ */
 .find{ padding-bottom:96px; }
@@ -347,6 +355,18 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 .find-line span a{ white-space:nowrap; }
 .find-line span a:hover{ color:var(--green); }
 .find-info .btn{ margin-top:14px; align-self:flex-start; }
+.contact-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+.btn-msg{
+  display:inline-flex; align-items:center; gap:9px; padding:12px 20px; border-radius:11px;
+  font-weight:700; font-size:13px; color:#fff;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn-msg svg{ width:18px; height:18px; }
+.btn-msg:hover{ transform:translateY(-2px); }
+.btn-msg--tg{ background:#229ED9; box-shadow:0 8px 20px rgba(34,158,217,.30); }
+.btn-msg--tg:hover{ box-shadow:0 12px 26px rgba(34,158,217,.42); }
+.btn-msg--wa{ background:#25D366; box-shadow:0 8px 20px rgba(37,211,100,.30); }
+.btn-msg--wa:hover{ box-shadow:0 12px 26px rgba(37,211,100,.42); }
 .map-wrap{ position:relative; min-height:440px; }
 #map{ position:absolute; inset:0; background:#dfe5dc; filter:saturate(.55) hue-rotate(8deg) brightness(1.02); }
 .map-badge{
@@ -426,7 +446,6 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 @media (max-width:1000px){
   .hero__grid{ grid-template-columns:1fr; gap:46px; }
   .hero__media{ max-width:560px; }
-  .svc-top{ grid-template-columns:1fr; }
   .featured{ grid-template-columns:1fr; }
   .featured__media{ min-height:240px; }
   .spec-grid{ grid-template-columns:1fr; gap:36px; }
@@ -435,14 +454,6 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
   .find-card{ grid-template-columns:1fr; }
   .map-wrap{ min-height:360px; order:-1; }
   .footer__grid{ grid-template-columns:1fr 1fr; gap:30px; }
-}
-
-/* Tablet: the 4-up add-on strip gets cramped — drop it to 2 columns. */
-@media (max-width:900px){
-  .chips{ grid-template-columns:1fr 1fr; }
-  .chip:nth-child(3){ border-left:0; }
-  .chip{ border-top:1px solid #e2dccf; }
-  .chip:nth-child(-n+2){ border-top:0; }
 }
 
 @media (max-width:760px){
@@ -466,6 +477,7 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
   .spec-cards{ grid-template-columns:1fr 1fr; }
   .spec-card .img-slot{ height:220px; }
   .feat-grid{ grid-template-columns:1fr; gap:20px; }
+  .rev-grid{ grid-template-columns:1fr; }
   .why-media{ height:300px; }
   .find-info{ padding:34px 26px; }
   .footer__grid{ grid-template-columns:1fr 1fr; }
@@ -488,8 +500,6 @@ h1,h2,h3,h4{ font-family:var(--serif); font-weight:600; color:var(--ink); margin
 }
 
 @media (max-width:430px){
-  .chips{ grid-template-columns:1fr; }
-  .chip + .chip{ border-left:0; border-top:1px solid #e2dccf; }
   .spec-cards{ grid-template-columns:1fr; }
   .hero__cta-row{ flex-direction:column; align-items:stretch; }
   .hero__cta-row .btn{ justify-content:center; }
